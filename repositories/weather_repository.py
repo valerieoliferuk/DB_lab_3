@@ -14,3 +14,12 @@ def get_all_weather_with_wind(session: Session):
         .join(WindData, Weather.id == WindData.weather_id)
         .all()
     )
+
+def get_all_wind_data(session: Session) -> list[WindData]:
+    return session.query(WindData).all()
+
+
+def update_safety_flag(session: Session, wind_id: int, is_safe: bool) -> None:
+    session.query(WindData).filter(WindData.id == wind_id).update(
+        {"is_safe_to_go_out": is_safe}
+    )
