@@ -4,6 +4,7 @@ from alembic import context
 
 from config.database import Base
 from models.weather import Weather
+from models.wind_data import WindData
 
 config = context.config
 
