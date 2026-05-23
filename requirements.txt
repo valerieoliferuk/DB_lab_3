@@ -1,0 +1,6 @@
+sqlalchemy
+alembic
+pandas
+psycopg2-binary
+pymysql
+python-dotenv
